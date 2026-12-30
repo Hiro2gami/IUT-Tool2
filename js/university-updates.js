@@ -402,7 +402,11 @@ function addUniversityUpcomingToDeadlines(id) {
   showToast('به ددلاین‌ها اضافه شد ⏳');
 }
 
+let universityUpdatesInitialized = false;
+
 function initUniversityUpdates() {
+  if (universityUpdatesInitialized) return;
+  universityUpdatesInitialized = true;
   loadCachedUniversityUpdates();
   const section = document.getElementById('university-updates');
   if (section && !section.dataset.updatesBound) {
@@ -420,4 +424,12 @@ function initUniversityUpdates() {
   if (localStorage.getItem(UNIVERSITY_UPDATES_TOKEN_KEY)) {
     refreshUniversityUpdates(false);
   }
+}
+
+// Self-initialize so the section's buttons work even if another script
+// (e.g. a cached dashboard.js) does not call initUniversityUpdates().
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initUniversityUpdates);
+} else {
+  initUniversityUpdates();
 }

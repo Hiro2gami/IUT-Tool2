@@ -14,7 +14,7 @@
     let pomoTimeLeft = 25 * 60, pomoInterval = null, pomoRunning = false, currentPomoMins = 25;
     let todos = JSON.parse(localStorage.getItem('iut_lounge_todos_v2') || '[]');
 
-    function initLounge() { rotateQuote(); renderTodos(); loadScratchpad(); }
+    function initLounge() { rotateQuote(); renderTodos(); loadScratchpad(); if (typeof populateFocusCourseOptions === 'function') populateFocusCourseOptions(); if (typeof renderFocusStats === 'function') renderFocusStats(); }
     function rotateQuote() {
       const randomQ = zenQuotes[Math.floor(Math.random() * zenQuotes.length)];
       document.getElementById('zenQuoteText').innerText = `«${randomQ.text}»`;
@@ -108,7 +108,7 @@
         pomoRunning = true; btn.innerText = 'توقف موقت';
         pomoInterval = setInterval(() => {
           if (pomoTimeLeft > 0) { pomoTimeLeft--; updatePomoDisplay(); }
-          else { clearInterval(pomoInterval); pomoRunning = false; btn.innerText = 'شروع تمرکز'; showToast('جلسه تمرکز به پایان رسید! 🎉'); }
+          else { clearInterval(pomoInterval); pomoRunning = false; btn.innerText = 'شروع تمرکز'; if (typeof logCompletedFocusSession === 'function') logCompletedFocusSession(currentPomoMins); else showToast('جلسه تمرکز به پایان رسید! 🎉'); pomoTimeLeft = currentPomoMins * 60; updatePomoDisplay(); }
         }, 1000);
       }
     }

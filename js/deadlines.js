@@ -11,6 +11,7 @@
       if (deadlinesList.length === 0) {
         container.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted); font-size:0.82rem;">هیچ ددلاین یا تحویل گزارش‌کاری ثبت نشده است.</div>`;
         updateHomeDashboardStats();
+        if (typeof renderHomeUpcoming === 'function') renderHomeUpcoming();
         return;
       }
 
@@ -38,6 +39,7 @@
         `;
       }).join('');
       updateHomeDashboardStats();
+      if (typeof renderHomeUpcoming === 'function') renderHomeUpcoming();
     }
 
     function addDeadlineItem() {

@@ -36,15 +36,15 @@ let toastTimeout = null;
         }
       }
 
-      if (toolId === 'curriculum') { renderPlanTabs(); renderSchedule(); }
-      else if (toolId === 'gpa-calc') { renderGpaTerms(); }
+      if (toolId === 'curriculum') { renderPlanTabs(); renderSchedule(); if (typeof populateFreeTimePlanOptions === 'function') populateFreeTimePlanOptions(); }
+      else if (toolId === 'gpa-calc') { renderGpaTerms(); if (typeof prefillReverseGpa === 'function') prefillReverseGpa(); }
       else if (toolId === 'degree-chart') { renderDegreeChart(); }
       else if (toolId === 'deadlines') { renderDeadlines(); }
       else if (toolId === 'professors') { renderProfessors(); generateOfficialEmail(); }
       else if (toolId === 'eng-tools') { populateConverterUnits(); renderCheatSheet(); }
       else if (toolId === 'quick-notes') { initLounge(); }
       else if (toolId === 'university-updates') { renderUniversityUpdates(); }
-      else if (toolId === 'home') { updateHomeDashboardStats(); checkDiningAlert(); }
+      else if (toolId === 'home') { updateHomeDashboardStats(); checkDiningAlert(); if (typeof renderHomeUpcoming === 'function') renderHomeUpcoming(); }
     }
 
     function updateLiveHeaderClock() {

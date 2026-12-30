@@ -41,7 +41,8 @@
         professors: localStorage.getItem('iut_professors_v1'),
         cheatsheet: localStorage.getItem('iut_cheatsheet_v1'),
         todos: localStorage.getItem('iut_lounge_todos_v2'),
-        scratchpad: localStorage.getItem('iut_lounge_scratchpad_v2')
+        scratchpad: localStorage.getItem('iut_lounge_scratchpad_v2'),
+        focusLog: localStorage.getItem('iut_focus_log_v1')
       };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
@@ -67,6 +68,7 @@
           if (data.cheatsheet) localStorage.setItem('iut_cheatsheet_v1', data.cheatsheet);
           if (data.todos) localStorage.setItem('iut_lounge_todos_v2', data.todos);
           if (data.scratchpad !== undefined) localStorage.setItem('iut_lounge_scratchpad_v2', data.scratchpad);
+          if (data.focusLog) localStorage.setItem('iut_focus_log_v1', data.focusLog);
           location.reload();
         } catch (err) { showToast('فایل پشتیبان معتبر نیست!'); }
       };

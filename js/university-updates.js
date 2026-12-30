@@ -271,6 +271,8 @@ function renderUniversityUpdates() {
   renderUniversityUpdateItems();
   renderUniversityUpcoming();
   updateUniversityUpdatesBadgeAndHome();
+  if (typeof renderHomeUpcoming === 'function') renderHomeUpcoming();
+  if (typeof populateFocusCourseOptions === 'function') populateFocusCourseOptions();
 }
 
 function loadCachedUniversityUpdates() {

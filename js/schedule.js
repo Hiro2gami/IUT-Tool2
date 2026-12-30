@@ -1,7 +1,7 @@
     /* ------------------------------------------------------------- */
     /* انتخاب واحد + کد بهستان + خروجی تقویم (.ics) */
     /* ------------------------------------------------------------- */
-    const dayNames = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه'];
+    const dayNames = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه'];
     const timeOptions = [
       { val: 7.5, label: '07:30' }, { val: 8, label: '08:00' }, { val: 8.5, label: '08:30' },
       { val: 9, label: '09:00' }, { val: 9.5, label: '09:30' }, { val: 10, label: '10:00' },
@@ -219,8 +219,8 @@
       const plan = getActivePlan();
       if (plan.courses.length === 0) return showToast('ابتدا حداقل یک درس در جدول ثبت کنید.');
 
-      const rruleDays = ['SA', 'SU', 'MO', 'TU', 'WE', 'TH'];
-      const jsDayMap = [6, 0, 1, 2, 3, 4]; // شنبه=6، یکشنبه=0 ...
+      const rruleDays = ['SA', 'SU', 'MO', 'TU', 'WE', 'TH', 'FR'];
+      const jsDayMap = [6, 0, 1, 2, 3, 4, 5]; // شنبه=6، یکشنبه=0 ...
       const now = new Date();
 
       let icsLines = [
@@ -323,7 +323,7 @@
     function renderSchedule() {
       const plan = getActivePlan();
       document.getElementById('capturePlanName').innerText = plan.name;
-      for (let i = 0; i < 6; i++) { const r = document.getElementById(`row-${i}`); if (r) r.innerHTML = ''; }
+      for (let i = 0; i < 7; i++) { const r = document.getElementById(`row-${i}`); if (r) r.innerHTML = ''; }
       const listContainer = document.getElementById('coursesList');
       if (listContainer) listContainer.innerHTML = '';
 
@@ -382,6 +382,8 @@
       document.getElementById('courseCountBadge').innerText = `${plan.courses.length} درس`;
       document.getElementById('captureUnitsTotal').innerText = `${totalUnits} واحد`;
       updateHomeDashboardStats();
+      if (typeof populateFreeTimePlanOptions === 'function') populateFreeTimePlanOptions();
+      if (typeof populateFocusCourseOptions === 'function') populateFocusCourseOptions();
     }
 
     let activeDrag = null;
@@ -414,7 +416,7 @@
       newStart = Math.max(7.5, Math.min(newStart, 21.5 - duration));
       let newEnd = newStart + duration;
       let targetDay = session.day;
-      for (let d = 0; d < 6; d++) {
+      for (let d = 0; d < 7; d++) {
         const rect = document.getElementById(`row-${d}`).getBoundingClientRect();
         if (e.clientY >= rect.top && e.clientY <= rect.bottom) { targetDay = d; break; }
       }

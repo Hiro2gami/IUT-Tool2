@@ -561,3 +561,57 @@
     .todo-item.done .custom-check-box svg { display: block; }
 
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* آخرین تغییرات دانشگاه */
+    .updates-home-card {
+      background: linear-gradient(135deg, rgba(30, 64, 175, 0.34), rgba(8, 47, 73, 0.55));
+      border: 1px solid var(--border-accent); border-radius: 12px;
+      padding: 16px 18px; margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .updates-home-title { font-size: 0.95rem; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .updates-home-card p { font-size: 0.8rem; color: #cbd5e1; line-height: 1.7; max-width: 760px; }
+    .updates-header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .updates-panel-title { font-size: 0.92rem; font-weight: 800; color: #fff; margin-bottom: 5px; }
+    .updates-panel-desc { font-size: 0.79rem; color: var(--text-muted); line-height: 1.75; }
+    .updates-connected-panel { flex-direction: row; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    .form-panel input[type="password"] {
+      background: #080c14; border: 1px solid var(--border-color); color: var(--text-main);
+      padding: 7px 11px; border-radius: 8px; font-size: 0.82rem; outline: none; transition: 0.2s; height: 38px;
+    }
+    .form-panel input[type="password"]:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-glow); }
+    .updates-systems-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .updates-system-card {
+      background: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 14px;
+    }
+    .updates-system-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; }
+    .updates-system-card p { font-size: 0.76rem; color: var(--text-muted); line-height: 1.65; }
+    .updates-status { font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+    .updates-status.ok { color: #6ee7b7; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .updates-status.warning { color: #fcd34d; background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.35); }
+    .updates-status.error { color: #fda4af; background: rgba(244, 63, 94, 0.12); border: 1px solid rgba(244, 63, 94, 0.35); }
+    .updates-status.unknown { color: #cbd5e1; background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.3); }
+    .updates-list { display: flex; flex-direction: column; gap: 10px; }
+    .updates-empty {
+      background: var(--bg-surface); border: 1px dashed var(--border-color); border-radius: 10px;
+      padding: 18px; text-align: center; color: var(--text-muted); font-size: 0.82rem; line-height: 1.7;
+    }
+    .updates-item-card, .updates-upcoming-card {
+      background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 10px;
+      padding: 15px 16px; display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap;
+    }
+    .updates-item-card.unread { border-color: rgba(56, 189, 248, 0.55); box-shadow: inset -3px 0 0 var(--accent); }
+    .updates-item-card.read { opacity: 0.78; }
+    .updates-item-main { flex: 1; min-width: 240px; }
+    .updates-item-meta { display: flex; gap: 7px; flex-wrap: wrap; color: var(--text-muted); font-size: 0.7rem; font-weight: 700; margin-bottom: 6px; }
+    .updates-item-meta span { background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.16); padding: 2px 7px; border-radius: 999px; }
+    .updates-item-meta .updates-new { color: #7dd3fc; border-color: rgba(56, 189, 248, 0.45); }
+    .updates-item-meta .updates-important { color: #fda4af; background: rgba(244, 63, 94, 0.12); border-color: rgba(244, 63, 94, 0.35); }
+    .updates-item-card h3, .updates-upcoming-card h3 { font-size: 0.92rem; font-weight: 800; color: #fff; line-height: 1.6; }
+    .updates-course { font-size: 0.76rem; color: var(--accent); font-weight: 700; margin-top: 3px; line-height: 1.65; }
+    .updates-item-card p, .updates-upcoming-card p { font-size: 0.8rem; color: #cbd5e1; line-height: 1.75; margin-top: 6px; white-space: pre-line; }
+    .updates-deadline { font-size: 0.76rem; color: #fcd34d; font-weight: 700; margin-top: 7px; }
+    .updates-item-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .updates-upcoming-card .card-btn:disabled { opacity: 0.55; cursor: default; }
+    .updates-upcoming-card .card-btn:disabled:hover { background-color: var(--bg-card); color: var(--accent); border-color: var(--border-accent); }

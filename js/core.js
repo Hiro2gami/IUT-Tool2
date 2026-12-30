@@ -43,6 +43,7 @@ let toastTimeout = null;
       else if (toolId === 'professors') { renderProfessors(); generateOfficialEmail(); }
       else if (toolId === 'eng-tools') { populateConverterUnits(); renderCheatSheet(); }
       else if (toolId === 'quick-notes') { initLounge(); }
+      else if (toolId === 'university-updates') { renderUniversityUpdates(); }
       else if (toolId === 'home') { updateHomeDashboardStats(); checkDiningAlert(); }
     }
 

@@ -85,4 +85,5 @@
     renderCheatSheet();
     initLounge();
     checkDiningAlert();
+    initUniversityUpdates();
     updateHomeDashboardStats();

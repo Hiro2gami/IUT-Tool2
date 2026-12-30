@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ابزارآلات دانشگاه صنعتی اصفهان | IUT Student Suite Ultimate</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Orbitron:wght@600;700;900&display=swap" rel="stylesheet">
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- سایدبار -->
+  <nav id="sidebar">
+    <div class="sidebar-header">
+      <div class="iut-badge">IUT</div>
+      <div>
+        <div class="sidebar-title">ابزارآلات دانشگاه</div>
+        <div class="sidebar-subtitle">دانشگاه صنعتی اصفهان</div>
+      </div>
+    </div>
+    <ul class="nav-list">
+      <li class="nav-section-title">هسته اصلی</li>
+      <li class="nav-item active" onclick="switchTool('home', this)">
+        <span>🏠 میز کار دانشجو</span>
+      </li>
+      <li class="nav-item" onclick="switchTool('gpa-calc', this)">
+        <span>📊 محاسبه معدل و شبیه‌ساز W</span>
+      </li>
+      <li class="nav-item" onclick="switchTool('curriculum', this)">
+        <span>📅 انتخاب واحد و کد بهستان</span>
+      </li>
+      <li class="nav-section-title">مدیریت ترم و فارغ‌التحصیلی</li>
+      <li class="nav-item" onclick="switchTool('degree-chart', this)">
+        <span>🎓 چارت درسی و پیشرفت مدرک</span>
+      </li>
+      <li class="nav-item" onclick="switchTool('deadlines', this)">
+        <span>⏳ ددلاین تمرین و گزارش‌کار</span>
+        <span class="nav-badge" id="navDeadlineBadge">0</span>
+      </li>
+      <li class="nav-item" onclick="switchTool('professors', this)">
+        <span>👨‍🏫 اساتید و قالب ایمیل رسمی</span>
+      </li>
+      <li class="nav-item" onclick="switchTool('eng-tools', this)">
+        <span>🧮 مهندسی و فرمول‌نامه</span>
+      </li>
+      <li class="nav-section-title">تندرستی و تمرکز</li>
+      <li class="nav-item" onclick="switchTool('quick-notes', this)">
+        <span>🧘‍♂️ اتاق تمرکز و آرامش ذهن</span>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <div style="font-size: 0.68rem; color: var(--text-muted); font-weight: 700;">پشتیبان‌گیری یکپارچه</div>
+      <div class="backup-btn-row">
+        <button class="btn-mini-backup" onclick="exportAllUserData()">⬇️ ذخیره بکاپ</button>
+        <button class="btn-mini-backup" onclick="document.getElementById('importBackupInput').click()">⬆️ بازیابی</button>
+        <input type="file" id="importBackupInput" accept=".json" style="display:none" onchange="importAllUserData(event)">
+      </div>
+    </div>
+  </nav>
+  <div class="sidebar-backdrop" onclick="toggleSidebar()"></div>
+
+  <!-- محتوای اصلی -->
+  <main id="main-content">
+    <header>
+      <div class="header-right">
+        <button class="menu-btn" id="menuToggleBtn" onclick="toggleSidebar()" aria-label="منو">
+          <span></span><span></span><span></span>
+        </button>
+        <span class="header-title-text" id="headerTitle">میز کار دانشجو</span>
+      </div>
+      <div class="header-left">
+        <div class="header-date-badge" id="headerPersianDate">📅 ...</div>
+        <div class="header-clock-box">
+          <span style="font-size: 0.78rem; color: var(--accent);">🕒</span>
+          <span class="header-clock-digits" id="headerLiveClock">00:00:00</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="content-area">
+      <!-- تب ۱: میز کار دانشجو -->
+      <section id="home" class="tool-section active">
+        <!-- هشدار هوشمند رزرو غذا (اتوماسیون ستاره) -->
+        <div class="dining-alert-banner" id="diningAlertBanner">
+          <div class="dining-alert-info">
+            <div class="dining-pulse-dot"></div>
+            <div>
+              <div id="diningAlertTitle" style="color: #fff; font-weight: 800;">یادآور اتوماسیون تغذیه (ستاره)</div>
+              <div id="diningAlertDesc" style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">رزرو غذای هفته بعد در سامانه ستاره فراموش نشه! (مهلت رزرو: تا چهارشنبه ظهر)</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <a href="https://dining.iut.ac.ir" target="_blank" rel="noopener" class="card-btn" style="text-decoration: none; background: var(--primary); color: #fff;">🍽️ ورود به ستاره</a>
+          </div>
+        </div>
+
+        <div class="hero-banner">
+          <h1 class="hero-title">به دستیار جامع دانشجویی دانشگاه صنعتی اصفهان خوش آمدید</h1>
+          <p class="hero-desc">
+            پایگاه یکپارچه محاسبه معدل، شبیه‌ساز حذف اضطراری، انتخاب واحد با کپی سریع کد بهستان، ردیاب ددلاین‌ها، چارت فارغ‌التحصیلی و جعبه ابزار مهندسی.
+          </p>
+        </div>
+
+        <div class="home-stats-strip">
+          <div class="home-stat-pill" onclick="document.querySelectorAll('.nav-item')[1].click()">
+            <div>
+              <div class="home-stat-label">معدل کل / ترم فعلی</div>
+              <div class="home-stat-val" id="homeStatGpa" dir="ltr">-- / 20</div>
+            </div>
+            <span style="font-size: 1.35rem;">📊</span>
+          </div>
+          <div class="home-stat-pill" onclick="document.querySelectorAll('.nav-item')[2].click()">
+            <div>
+              <div class="home-stat-label">واحدهای پلن انتخاب واحد</div>
+              <div class="home-stat-val" id="homeStatUnits">0 واحد</div>
+            </div>
+            <span style="font-size: 1.35rem;">📅</span>
+          </div>
+          <div class="home-stat-pill" onclick="document.querySelectorAll('.nav-item')[3].click()">
+            <div>
+              <div class="home-stat-label">پیشرفت چارت فارغ‌التحصیلی</div>
+              <div class="home-stat-val" id="homeStatDegree">0%</div>
+            </div>
+            <span style="font-size: 1.35rem;">🎓</span>
+          </div>
+          <div class="home-stat-pill" onclick="document.querySelectorAll('.nav-item')[4].click()">
+            <div>
+              <div class="home-stat-label">ددلاین‌ها و تحویل‌های پیش‌رو</div>
+              <div class="home-stat-val" id="homeStatDeadlines">0 مورد</div>
+            </div>
+            <span style="font-size: 1.35rem;">⏳</span>
+          </div>
+        </div>
+
+        <div class="section-title">ماژول‌ها و ابزارهای تخصصی</div>
+        <div class="grid-layout">
+          <div class="card">
+            <h3 class="card-title">📊 محاسبه‌گر معدل + شبیه‌ساز W</h3>
+            <p class="card-desc">محاسبه معدل ترم و کل، شبیه‌سازی حذف اضطراری (W) و جبران نمره، نمودار روند معدل و خروجی PDF.</p>
+            <button class="card-btn" onclick="document.querySelectorAll('.nav-item')[1].click()">ورود به ماژول ←</button>
+          </div>
+          <div class="card">
+            <h3 class="card-title">📅 انتخاب واحد + تقلب‌نامه بهستان</h3>
+            <p class="card-desc">شبیه‌ساز برنامه هفتگی، کپی تک‌کلیکی کد درس برای روز انتخاب واحد، خروجی عکس و فایل تقویم گوشی (.ics).</p>
+            <button class="card-btn" onclick="document.querySelectorAll('.nav-item')[2].click()">ورود به ماژول ←</button>
+          </div>
+          <div class="card">
+            <h3 class="card-title">🎓 چارت درسی و پیشرفت مدرک</h3>
+            <p class="card-desc">رصد درصد پیشرفت فارغ‌التحصیلی به تفکیک دروس عمومی، پایه، اصلی، تخصصی و آزمایشگاه.</p>
+            <button class="card-btn" onclick="document.querySelectorAll('.nav-item')[3].click()">ورود به ماژول ←</button>
+          </div>
+          <div class="card">
+            <h3 class="card-title">⏳ ردیاب تمرین، کوئیز و گزارش‌کار</h3>
+            <p class="card-desc">ثبت تاریخ تحویل پروژه‌ها، گزارش‌کارها و امتحانات با شمارشگر معکوس روزهای باقی‌مانده.</p>
+            <button class="card-btn" onclick="document.querySelectorAll('.nav-item')[4].click()">ورود به ماژول ←</button>
+          </div>
+          <div class="card">
+            <h3 class="card-title">👨‍🏫 اساتید و ایمیل‌ساز رسمی</h3>
+            <p class="card-desc">ذخیره ساعت حضور و ایمیل اساتید + تولید خودکار متن ایمیل رسمی (بازبینی نمره، توصیه‌نامه، تمدید ددلاین).</p>
+            <button class="card-btn" onclick="document.querySelectorAll('.nav-item')[5].click()">ورود به ماژول ←</button>
+          </div>
+          <div class="card">
+            <h3 class="card-title">🧮 مهندسی، تبدیل واحد و فرمول‌نامه</h3>
+            <p class="card-desc">ماشین‌حساب علمی، تبدیل واحدهای آزمایشگاهی/بلورشناسی و تخته سنجاق فرمول‌های مهم ترم.</p>
+            <button class="card-btn" onclick="document.querySelectorAll('.nav-item')[6].click()">ورود به ماژول ←</button>
+          </div>
+        </div>
+
+        <div class="section-title">دسترسی سریع به سامانه‌های دانشگاه</div>
+        <div class="quick-links-grid">
+          <a href="https://behestan.iut.ac.ir" target="_blank" rel="noopener" class="link-box">سامانه بهستان <span>behestan.iut.ac.ir</span></a>
+          <a href="https://yekta.iut.ac.ir" target="_blank" rel="noopener" class="link-box">سامانه درس‌افزار (یکتا) <span>yekta.iut.ac.ir</span></a>
+          <a href="https://dining.iut.ac.ir" target="_blank" rel="noopener" class="link-box">اتوماسیون ستاره (تغذیه) <span>dining.iut.ac.ir</span></a>
+          <a href="https://webmail.iut.ac.ir" target="_blank" rel="noopener" class="link-box">سامانه ایمیل دانشگاه <span>webmail.iut.ac.ir</span></a>
+        </div>
+
+        <div class="sso-hero-card">
+          <div class="sso-info">
+            <div class="sso-header-row">
+              <h3 class="sso-title">سامانه احراز هویت متمرکز دانشگاه</h3>
+              <span class="sso-badge">SSO</span>
+            </div>
+            <p class="sso-desc">درگاه رسمی اتصال یکپارچه به کلیه پرتال‌ها، سامانه‌های آموزشی و حساب کاربری یکتا.</p>
+          </div>
+          <a href="https://login.iut.ac.ir" target="_blank" rel="noopener" class="sso-btn">
+            <span class="sso-btn-text">ورود به درگاه</span>
+            <span class="sso-btn-divider"></span>
+            <span class="sso-btn-url">login.iut.ac.ir</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- تب ۲: سامانه محاسبه معدل + شبیه‌ساز حذف اضطراری و نمودار روند -->
+      <section id="gpa-calc" class="tool-section">
+        <div class="gpa-container" id="gpaExportArea">
+          <div class="gpa-header-bar">
+            <div class="gpa-header-info">
+              <h2>سامانه محاسبه معدل، شبیه‌ساز حذف اضطراری (W) و روند تحصیلی</h2>
+              <span>با زدن دکمه W روی هر درس، تاثیر حذف اضطراری آن را زنده ببینید؛ یا با ↻ جبران نمره درس افتاده را شبیه‌سازی کنید</span>
+            </div>
+            <div class="stats-group">
+              <button class="btn-sch btn-sch-secondary" onclick="exportGpaPDF()">📄 دانلود کارنامه (PDF)</button>
+              <div class="gpa-mode-switch">
+                <button id="btnGpaTerm" class="gpa-mode-btn active" onclick="switchGpaMode('term')">فقط همین ترم</button>
+                <button id="btnGpaCgpa" class="gpa-mode-btn" onclick="switchGpaMode('cgpa')">معدل کل (چند ترم)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="gpa-main-grid">
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div class="gpa-config-panel">
+                <div class="gpa-config-row">
+                  <div class="input-field" style="flex: 1; min-width: 160px;">
+                    <label>هدف معدل شما (از 20)</label>
+                    <input type="number" id="targetGpaInput" step="0.1" min="0" max="20" value="17.0" class="gpa-input" dir="ltr" oninput="saveGpaState()">
+                  </div>
+                  <div class="input-field" id="cgpaCountBox" style="display: none; flex: 1; min-width: 180px;">
+                    <label>تعداد ترم‌های محاسبه</label>
+                    <div style="display: flex; gap: 6px;">
+                      <input type="number" id="gpaTermsCount" min="1" max="12" value="2" class="gpa-input" style="flex: 1;" dir="ltr">
+                      <button class="btn-sch btn-sch-primary" onclick="generateGpaTermsFromCount()">اعمال</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="gpa-terms-wrapper" id="gpaTermsContainer"></div>
+
+              <button class="btn-sch btn-sch-primary" style="width: 100%; height: 42px;" onclick="calculateGpaReport()">
+                🚀 محاسبه دقیق معدل، شبیه‌سازی W و رسم نمودار روند
+              </button>
+            </div>
+
+            <div>
+              <div class="gpa-dashboard" id="gpaDashboard">
+                <div id="gpaPlaceholder" style="text-align: center; padding: 22px 10px; color: var(--text-muted);">
+                  <div style="font-size: 2rem; margin-bottom: 8px;">📊</div>
+                  <p style="font-size: 0.82rem; line-height: 1.6;">نمرات را وارد کرده و دکمه محاسبه را بزنید تا کارنامه، شبیه‌ساز هدف و نمودار روند معدل نمایش داده شود.</p>
+                </div>
+
+                <div id="gpaResultBox" style="display: none; flex-direction: column; gap: 12px;">
+                  <div class="gpa-metrics-card">
+                    <div id="gpaConfettiContainer" style="position: absolute; inset: 0; pointer-events: none;"></div>
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                      <span style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted);">معدل محاسبه‌شده</span>
+                      <span id="gpaStatusBadge" class="sso-badge">...</span>
+                    </div>
+                    <div class="gpa-value-large" id="gpaComputedValue" dir="ltr">0.00</div>
+                    <div>
+                      <div style="display: flex; justify-content: space-between; font-size: 0.74rem; font-weight: 700; color: var(--text-muted);">
+                        <span>پیشرفت به سوی هدف (<span id="txtTargetGpaVal">17.00</span>)</span>
+                        <span id="gpaTargetPercent" dir="ltr">0%</span>
+                      </div>
+                      <div class="gpa-progress-track">
+                        <div class="gpa-progress-bar" id="gpaProgressBar" style="width: 0%;"></div>
+                      </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.06); text-align: center;">
+                      <div style="background: #080c14; padding: 7px; border-radius: 6px; border: 1px solid var(--border-color);">
+                        <span style="display: block; font-size: 0.64rem; color: var(--text-muted);">مقیاس 4.0 (US GPA)</span>
+                        <span id="gpaScale4Value" style="font-size: 0.88rem; font-weight: 800; color: var(--accent); margin-top: 2px; display: block;" dir="ltr">0.00 / 4.0</span>
+                      </div>
+                      <div style="background: #080c14; padding: 7px; border-radius: 6px; border: 1px solid var(--border-color);">
+                        <span style="display: block; font-size: 0.64rem; color: var(--text-muted);">واحدهای موثر در معدل</span>
+                        <span id="gpaTotalUnitsValue" style="font-size: 0.88rem; font-weight: 800; color: var(--text-main); margin-top: 2px; display: block;" dir="ltr">0</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- نمودار خطی روند معدل (GPA Trend Chart) -->
+                  <div class="gpa-summary-card" id="gpaTrendChartCard" style="display: none;">
+                    <div style="font-size: 0.76rem; font-weight: 700; color: #cbd5e1; display: flex; justify-content: space-between;">
+                      <span>📈 نمودار روند معدل ترم‌ها</span>
+                      <span id="gpaTrendSlopeText" style="font-size: 0.7rem; color: var(--accent);"></span>
+                    </div>
+                    <div id="gpaTrendSvgContainer" style="width: 100%; height: 125px; margin-top: 4px;"></div>
+                  </div>
+
+                  <div class="gpa-summary-card">
+                    <div style="font-size: 0.76rem; font-weight: 700; color: #cbd5e1;">📋 تحلیل آماری، شبیه‌ساز W و هدف</div>
+                    <div id="gpaSummaryContent" style="font-size: 0.78rem; color: var(--text-muted);"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- تب ۳: انتخاب واحد + کد بهستان + خروجی .ics -->
+      <section id="curriculum" class="tool-section">
+        <div class="schedule-app-container">
+          <div class="schedule-header-bar">
+            <div class="schedule-header-title">
+              <h2>دستیار انتخاب واحد + تقلب‌نامه کد بهستان</h2>
+              <span>شبیه‌سازی برنامه هفتگی، کپی سریع کد درس برای بهستان و خروجی تقویم هوشمند گوشی (.ics)</span>
+            </div>
+            <div class="stats-group">
+              <button class="btn-sch btn-sch-secondary" onclick="copyAllBehestanCodes()" title="کپی یکجای تمام کدهای دروس این پلن">📋 کپی همه کدها</button>
+              <button class="btn-sch btn-sch-secondary" onclick="exportScheduleICS()" title="دانلود فایل تقویم برای Google Calendar و گوشی">📅 تقویم گوشی (.ics)</button>
+              <button class="btn-sch btn-sch-secondary" onclick="exportSchedule()">📸 تصویر پلن (PNG)</button>
+              <button class="btn-sch btn-sch-primary" onclick="exportAllPlans()">📸 تصویر همه پلن‌ها</button>
+              <div class="badge-units" id="unitsBadge">0 Units</div>
+            </div>
+          </div>
+
+          <div class="plans-manager-bar">
+            <div class="plan-tabs-scroll" id="plansManagerBar"></div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <button class="btn-sch btn-sch-secondary" onclick="renameCurrentPlan()" style="height: 32px; font-size: 0.74rem; padding: 0 10px;">تغییر نام</button>
+              <button class="btn-sch btn-sch-secondary" onclick="duplicatePlan()" style="height: 32px; font-size: 0.74rem; padding: 0 10px;">کپی پلن</button>
+              <button class="btn-sch btn-sch-primary" onclick="createNewPlan()" style="height: 32px; font-size: 0.74rem; padding: 0 10px;">+ پلن جدید</button>
+            </div>
+          </div>
+
+          <div class="form-panel" id="formPanel">
+            <div class="form-main-row">
+              <div class="input-field" style="flex: 2; min-width: 155px;">
+                <label>نام درس</label>
+                <input type="text" id="cName" placeholder="مثال: بلورشناسی / معادلات">
+              </div>
+
+              <div class="input-field" style="flex: 1.2; min-width: 135px;">
+                <label>کد درس-گروه (بهستان)</label>
+                <input type="text" id="cCode" placeholder="مثال: 1411023-01" dir="ltr" style="font-family: monospace; font-weight: 700; color: var(--accent);">
+              </div>
+
+              <div class="input-field">
+                <label>تعداد واحد</label>
+                <div class="unit-stepper">
+                  <button type="button" onclick="changeUnits(-1)">−</button>
+                  <div class="unit-stepper-val" id="cUnitsVal">3</div>
+                  <button type="button" onclick="changeUnits(1)">+</button>
+                  <input type="hidden" id="cUnits" value="3">
+                </div>
+              </div>
+
+              <div class="input-field" style="flex: 3.5; min-width: 300px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
+                  <label>زمان‌بندی جلسات این درس</label>
+                  <button type="button" class="card-btn" style="padding: 2px 8px; font-size: 0.7rem;" onclick="addSessionRow()">+ افزودن جلسه مجزا</button>
+                </div>
+                <div class="sessions-builder-container" id="sessionsBuilderList"></div>
+              </div>
+
+              <button class="btn-sch btn-sch-primary" id="btnSubmitCourse" onclick="handleFormSubmit()">+ ثبت در جدول</button>
+              <button class="btn-sch btn-sch-secondary" id="btnCancelEdit" style="display: none;" onclick="cancelEditMode()">انصراف</button>
+            </div>
+
+            <div class="advanced-toggle-wrapper">
+              <button type="button" class="advanced-toggle" id="toggleDrawerBtn" onclick="toggleDrawer()">
+                <span class="arrow-icon">▼</span>
+                <span>تنظیمات بیشتر (استاد، مکان کلاس، تاریخ امتحان و رنگ)</span>
+              </button>
+            </div>
+
+            <div class="advanced-drawer" id="advancedDrawer">
+              <div class="advanced-grid">
+                <div class="input-field">
+                  <label>نام استاد / دانشکده و شماره کلاس</label>
+                  <input type="text" id="cInstructor" placeholder="مثال: دکتر موحدی - تالار ۱">
+                </div>
+                <div class="input-field">
+                  <label>تاریخ و ساعت امتحان پایان‌ترم (اختیاری)</label>
+                  <input type="text" id="cExamDate" placeholder="مثال: ۱۴۰۵/۰۳/۲۰ - ۰۹:۰۰">
+                </div>
+                <div class="input-field">
+                  <label>پالت رنگی دلخواه</label>
+                  <div class="custom-select-box" id="colorBox">
+                    <div class="custom-select-trigger" onclick="toggleDropdown('colorBox')">
+                      <span id="colorValText" style="display: flex; align-items: center; gap: 8px;">
+                        <span class="color-bullet" style="background: linear-gradient(135deg, #0284c7, #818cf8);"></span>
+                        <span>انتخاب خودکار رنگ</span>
+                      </span>
+                      <span class="arrow">▼</span>
+                    </div>
+                    <div class="custom-options-menu">
+                      <div class="custom-option selected" onclick="selectColor('auto', 'انتخاب خودکار رنگ', 'linear-gradient(135deg, #0284c7, #818cf8)', this)">
+                        <span class="color-bullet" style="background: linear-gradient(135deg, #0284c7, #818cf8);"></span><span>انتخاب خودکار رنگ</span>
+                      </div>
+                      <div class="custom-option" onclick="selectColor('linear-gradient(135deg, #0284c7, #0369a1)', 'آبی اقیانوسی', 'linear-gradient(135deg, #0284c7, #0369a1)', this)">
+                        <span class="color-bullet" style="background: linear-gradient(135deg, #0284c7, #0369a1);"></span><span>آبی اقیانوسی</span>
+                      </div>
+                      <div class="custom-option" onclick="selectColor('linear-gradient(135deg, #7c3aed, #6d28d9)', 'بنفش مات', 'linear-gradient(135deg, #7c3aed, #6d28d9)', this)">
+                        <span class="color-bullet" style="background: linear-gradient(135deg, #7c3aed, #6d28d9);"></span><span>بنفش مات</span>
+                      </div>
+                      <div class="custom-option" onclick="selectColor('linear-gradient(135deg, #059669, #047857)', 'سبز زمردی', 'linear-gradient(135deg, #059669, #047857)', this)">
+                        <span class="color-bullet" style="background: linear-gradient(135deg, #059669, #047857);"></span><span>سبز زمردی</span>
+                      </div>
+                      <div class="custom-option" onclick="selectColor('linear-gradient(135deg, #d97706, #b45309)', 'کهربایی / نارنجی', 'linear-gradient(135deg, #d97706, #b45309)', this)">
+                        <span class="color-bullet" style="background: linear-gradient(135deg, #d97706, #b45309);"></span><span>کهربایی / نارنجی</span>
+                      </div>
+                      <div class="custom-option" onclick="selectColor('linear-gradient(135deg, #db2777, #be185d)', 'سرخابی', 'linear-gradient(135deg, #db2777, #be185d)', this)">
+                        <span class="color-bullet" style="background: linear-gradient(135deg, #db2777, #be185d);"></span><span>سرخابی</span>
+                      </div>
+                    </div>
+                    <input type="hidden" id="cColorTheme" value="auto">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="schedule-main-grid">
+            <div class="calendar-wrapper" id="captureArea">
+              <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 12px; padding: 0 4px;">
+                <div>
+                  <h3 id="capturePlanName" style="font-size: 1.1rem; font-weight: 800; color: #fff;">برنامه اصلی</h3>
+                  <span style="font-size: 0.72rem; color: var(--accent);">خروجی شبیه‌ساز انتخاب واحد - دانشگاه صنعتی اصفهان</span>
+                </div>
+                <div id="captureUnitsTotal" style="font-size: 0.82rem; font-weight: 700; background: var(--bg-card); padding: 4px 12px; border-radius: 6px; border: 1px solid var(--border-color); color: var(--accent);">0 واحد</div>
+              </div>
+
+              <div class="timeline-container">
+                <div class="timeline-header-row">
+                  <div class="timeline-header-corner">روز / ساعت</div>
+                  <div class="timeline-hours-track">
+                    <div class="hour-marker">07:30</div><div class="hour-marker">08:30</div><div class="hour-marker">09:30</div>
+                    <div class="hour-marker">10:30</div><div class="hour-marker">11:30</div><div class="hour-marker">12:30</div>
+                    <div class="hour-marker">13:30</div><div class="hour-marker">14:30</div><div class="hour-marker">15:30</div>
+                    <div class="hour-marker">16:30</div><div class="hour-marker">17:30</div><div class="hour-marker">18:30</div>
+                    <div class="hour-marker">19:30</div><div class="hour-marker">20:30</div>
+                  </div>
+                </div>
+                <div class="timeline-day-row"><div class="day-sidebar-label">شنبه</div><div class="day-track" id="row-0"></div></div>
+                <div class="timeline-day-row"><div class="day-sidebar-label">یکشنبه</div><div class="day-track" id="row-1"></div></div>
+                <div class="timeline-day-row"><div class="day-sidebar-label">دوشنبه</div><div class="day-track" id="row-2"></div></div>
+                <div class="timeline-day-row"><div class="day-sidebar-label">سه‌شنبه</div><div class="day-track" id="row-3"></div></div>
+                <div class="timeline-day-row"><div class="day-sidebar-label">چهارشنبه</div><div class="day-track" id="row-4"></div></div>
+                <div class="timeline-day-row"><div class="day-sidebar-label">پنج‌شنبه</div><div class="day-track" id="row-5"></div></div>
+              </div>
+            </div>
+
+            <div class="schedule-sidebar-panel">
+              <h3>
+                <span>تقلب‌نامه و دروس پلن</span>
+                <span id="courseCountBadge" style="font-size: 0.76rem; color: var(--accent);">0 درس</span>
+              </h3>
+              <div class="courses-list" id="coursesList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- تب ۴: چارت درسی تعاملی و پیش‌نیازها (روند فارغ‌التحصیلی) -->
+      <section id="degree-chart" class="tool-section">
+        <div class="schedule-app-container">
+          <div class="schedule-header-bar">
+            <div class="schedule-header-title">
+              <h2>چارت درسی تعاملی و رصد پیشرفت فارغ‌التحصیلی</h2>
+              <span>محاسبه هوشمند واحدهای گذرانده‌شده از جدول معدل + مدیریت پیش‌نیازها به تفکیک نوع درس</span>
+            </div>
+            <div class="stats-group">
+              <span style="font-size: 0.78rem; color: var(--text-muted);">سقف کل واحدهای مدرک:</span>
+              <input type="number" id="degTotalTarget" value="140" min="20" max="250" class="std-input" style="width: 75px; text-align: center; font-weight: 800;" dir="ltr" onchange="saveDegreeConfig()">
+            </div>
+          </div>
+
+          <!-- نوار پیشرفت کلی مدرک -->
+          <div class="card" style="background: linear-gradient(135deg, #131f37 0%, #0b1329 100%); border-color: var(--border-accent);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
+              <div>
+                <span style="font-size: 0.92rem; font-weight: 800; color: #fff;">مسیر طی‌شده تا فارغ‌التحصیلی</span>
+                <span id="degSummarySub" style="font-size: 0.76rem; color: var(--accent); display: block; margin-top: 2px;">...</span>
+              </div>
+              <span id="degOverallPct" style="font-family: 'Orbitron', monospace; font-size: 1.6rem; font-weight: 900; color: var(--accent);" dir="ltr">0%</span>
+            </div>
+            <div class="gpa-progress-track" style="height: 10px;">
+              <div class="gpa-progress-bar" id="degOverallBar" style="width: 0%; background: linear-gradient(90deg, #0284c7, #10b981);"></div>
+            </div>
+          </div>
+
+          <!-- تفکیک ۵ دسته دروس -->
+          <div class="cat-progress-grid" id="degreeCategoriesGrid"></div>
+
+          <!-- افزودن درس به چارت و ثبت پیش‌نیاز -->
+          <div class="form-panel">
+            <div style="font-size: 0.85rem; font-weight: 700; color: #e2e8f0;">➕ افزودن درس به نقشه چارت و پیش‌نیازها (علاوه بر دروس جدول معدل)</div>
+            <div class="form-main-row">
+              <div class="input-field" style="flex: 2; min-width: 160px;">
+                <label>نام درس</label>
+                <input type="text" id="chCourseName" placeholder="مثال: کریستالوگرافی / ریاضی مهندسی">
+              </div>
+              <div class="input-field" style="width: 90px;">
+                <label>واحد</label>
+                <input type="number" id="chCourseUnits" value="3" min="1" max="6" dir="ltr" style="text-align: center; font-weight: 700;">
+              </div>
+              <div class="input-field" style="flex: 1.2; min-width: 130px;">
+                <label>نوع درس</label>
+                <select id="chCourseCat">
+                  <option value="عمومی">عمومی</option>
+                  <option value="پایه">پایه</option>
+                  <option value="اصلی" selected>اصلی</option>
+                  <option value="تخصصی">تخصصی</option>
+                  <option value="آزمایشگاه">آزمایشگاه / کارگاه</option>
+                </select>
+              </div>
+              <div class="input-field" style="flex: 1.5; min-width: 150px;">
+                <label>پیش‌نیاز / هم‌نیاز</label>
+                <input type="text" id="chCoursePrereq" placeholder="مثال: فیزیک ۱ و ریاضی ۲">
+              </div>
+              <div class="input-field" style="flex: 1; min-width: 120px;">
+                <label>وضعیت</label>
+                <select id="chCourseStatus">
+                  <option value="passed">پاس‌شده ✅</option>
+                  <option value="current">در حال اخذ 🔄</option>
+                  <option value="remaining">باقی‌مانده ⏳</option>
+                </select>
+              </div>
+              <button class="btn-sch btn-sch-primary" onclick="addChartCourse()">+ ثبت در چارت</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">📋 لیست دروس ثبت‌شده در چارت و پیش‌نیازها</h3>
+            <div id="chartCoursesList" style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- تب ۵: ردیاب تمرین‌ها، کوئیزها و تحویل گزارش‌کار -->
+      <section id="deadlines" class="tool-section">
+        <div class="schedule-app-container">
+          <div class="schedule-header-bar">
+            <div class="schedule-header-title">
+              <h2>ردیاب تمرین‌ها، کوئیزها و تحویل گزارش‌کار</h2>
+              <span>شمارشگر معکوس هوشمند تا موعد تحویل پروژه‌ها، گزارش‌کار آزمایشگاه و امتحانات</span>
+            </div>
+          </div>
+
+          <div class="form-panel">
+            <div class="form-main-row">
+              <div class="input-field" style="flex: 2; min-width: 180px;">
+                <label>عنوان تحویل / آزمون</label>
+                <input type="text" id="dlTitle" placeholder="مثال: گزارش‌کار آزمایشگاه شماره ۳">
+              </div>
+              <div class="input-field" style="flex: 1.2; min-width: 140px;">
+                <label>نام درس مرتبط</label>
+                <input type="text" id="dlCourse" placeholder="مثال: آز فیزیک / بلورشناسی">
+              </div>
+              <div class="input-field" style="flex: 1; min-width: 130px;">
+                <label>دسته‌بندی</label>
+                <select id="dlType">
+                  <option value="گزارش‌کار">🔬 گزارش‌کار آزمایشگاه</option>
+                  <option value="تمرین">📝 تحویل تمرین</option>
+                  <option value="کوئیز">⚡ کوئیز / میان‌ترم</option>
+                  <option value="پروژه">💻 پروژه درسی</option>
+                </select>
+              </div>
+              <div class="input-field" style="flex: 1.2; min-width: 145px;">
+                <label>تاریخ تحویل</label>
+                <input type="date" id="dlDate" dir="ltr">
+              </div>
+              <button class="btn-sch btn-sch-primary" onclick="addDeadlineItem()">+ ثبت ددلاین</button>
+            </div>
+          </div>
+
+          <div id="deadlinesContainer" style="display: flex; flex-direction: column; gap: 10px;"></div>
+        </div>
+      </section>
+
+      <!-- تب ۶: دفترچه تلفن اساتید و قالب آماده ایمیل رسمی -->
+      <section id="professors" class="tool-section">
+        <div class="schedule-app-container">
+          <div class="schedule-header-bar">
+            <div class="schedule-header-title">
+              <h2>دفترچه اطلاعات اساتید و مولد ایمیل رسمی دانشگاهی</h2>
+              <span>ذخیره ایمیل، شماره اتاق و ساعت حضور (Office Hours) + تولید خودکار ایمیل محترمانه به استاد</span>
+            </div>
+          </div>
+
+          <div class="lounge-grid" style="margin-top: 0;">
+            <!-- ستون راست: دفترچه اساتید -->
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div class="form-panel">
+                <div style="font-size: 0.85rem; font-weight: 700; color: #fff;">➕ افزودن استاد جدید</div>
+                <div class="advanced-grid">
+                  <div class="input-field">
+                    <label>نام استاد</label>
+                    <input type="text" id="profName" placeholder="مثال: دکتر احمدی">
+                  </div>
+                  <div class="input-field">
+                    <label>ایمیل دانشگاهی</label>
+                    <input type="text" id="profEmail" placeholder="example@iut.ac.ir" dir="ltr">
+                  </div>
+                  <div class="input-field">
+                    <label>دانشکده و شماره اتاق</label>
+                    <input type="text" id="profRoom" placeholder="مثال: طبقه ۲ - اتاق ۲۱۴">
+                  </div>
+                  <div class="input-field">
+                    <label>ساعت حضور و رفع اشکال</label>
+                    <input type="text" id="profHours" placeholder="مثال: دوشنبه‌ها ۱۰ تا ۱۲">
+                  </div>
+                </div>
+                <button class="btn-sch btn-sch-primary" onclick="addProfessor()">+ ذخیره در لیست اساتید</button>
+              </div>
+
+              <div class="card">
+                <h3 class="card-title">👨‍🏫 لیست اساتید من</h3>
+                <div id="professorsList" style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px;"></div>
+              </div>
+            </div>
+
+            <!-- ستون چپ: قالب آماده ایمیل رسمی -->
+            <div class="card" style="display: flex; flex-direction: column; gap: 12px;">
+              <h3 class="card-title">✉️ مولد هوشمند ایمیل رسمی به استاد</h3>
+              <div class="advanced-grid">
+                <div class="input-field">
+                  <label>موضوع درخواست</label>
+                  <select id="emailTplType" class="std-input" onchange="generateOfficialEmail()">
+                    <option value="deadline">درخواست تمدید مهلت تمرین / گزارش‌کار</option>
+                    <option value="grade">درخواست محترمانه بازبینی نمره</option>
+                    <option value="meeting">هماهنگی وقت ملاقات حضوری (Office Hours)</option>
+                    <option value="recom">درخواست توصیه‌نامه علمی (Recommendation)</option>
+                    <option value="override">درخواست مجوز اخذ درس / هم‌نیازی</option>
+                  </select>
+                </div>
+                <div class="input-field">
+                  <label>نام استاد مخاطب</label>
+                  <input type="text" id="emailProfName" class="std-input" placeholder="مثال: دکتر رضایی" oninput="generateOfficialEmail()">
+                </div>
+                <div class="input-field">
+                  <label>نام درس</label>
+                  <input type="text" id="emailCourseName" class="std-input" placeholder="مثال: بلورشناسی" oninput="generateOfficialEmail()">
+                </div>
+                <div class="input-field">
+                  <label>نام و شماره دانشجویی شما</label>
+                  <input type="text" id="emailStudentInfo" class="std-input" placeholder="نام و شماره دانشجویی..." oninput="generateOfficialEmail()">
+                </div>
+              </div>
+
+              <textarea id="emailOutputArea" style="width: 100%; height: 210px; background: #080c14; border: 1px solid var(--border-color); color: var(--text-main); border-radius: 8px; padding: 12px; font-size: 0.82rem; line-height: 1.75; resize: none; outline: none;"></textarea>
+
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button class="btn-sch btn-sch-primary" style="flex: 1;" onclick="copyEmailTemplate()">📋 کپی متن ایمیل</button>
+                <a href="https://webmail.iut.ac.ir" target="_blank" rel="noopener" class="btn-sch btn-sch-secondary" style="text-decoration: none;">🌐 باز کردن وب‌میل IUT</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- تب ۷: ماشین‌حساب، تبدیل واحد مهندسی و فرمول‌نامه (Cheat Sheet) -->
+      <section id="eng-tools" class="tool-section">
+        <div class="schedule-app-container">
+          <div class="schedule-header-bar">
+            <div class="schedule-header-title">
+              <h2>جعبه ابزار محاسباتی مهندسی، تبدیل واحد و فرمول‌نامه (Cheat Sheet)</h2>
+              <span>ماشین‌حساب علمی، تبدیل سریع واحدهای آزمایشگاهی/مهندسی و تخته سنجاق فرمول‌های مهم ترم</span>
+            </div>
+          </div>
+
+          <div class="lounge-grid" style="margin-top: 0;">
+            <!-- ماشین‌حساب علمی -->
+            <div class="card">
+              <h3 class="card-title">🖩 ماشین‌حساب علمی سریع</h3>
+              <input type="text" id="sciCalcDisplay" dir="ltr" placeholder="0" style="width: 100%; height: 48px; background: #080c14; border: 1px solid var(--border-accent); border-radius: 8px; color: var(--accent); font-family: 'Orbitron', monospace; font-size: 1.25rem; font-weight: 800; padding: 0 14px; text-align: left; outline: none;">
+              <div class="calc-grid" dir="ltr">
+                <button class="calc-btn op" onclick="sciInsert('Math.sin(')">sin</button>
+                <button class="calc-btn op" onclick="sciInsert('Math.cos(')">cos</button>
+                <button class="calc-btn op" onclick="sciInsert('Math.tan(')">tan</button>
+                <button class="calc-btn op" style="color:var(--danger)" onclick="sciClear()">AC</button>
+
+                <button class="calc-btn op" onclick="sciInsert('Math.log10(')">log</button>
+                <button class="calc-btn op" onclick="sciInsert('Math.sqrt(')">√</button>
+                <button class="calc-btn op" onclick="sciInsert('**')">x^y</button>
+                <button class="calc-btn op" onclick="sciInsert('Math.PI')">π</button>
+
+                <button class="calc-btn" onclick="sciInsert('7')">7</button>
+                <button class="calc-btn" onclick="sciInsert('8')">8</button>
+                <button class="calc-btn" onclick="sciInsert('9')">9</button>
+                <button class="calc-btn op" onclick="sciInsert('/')">÷</button>
+
+                <button class="calc-btn" onclick="sciInsert('4')">4</button>
+                <button class="calc-btn" onclick="sciInsert('5')">5</button>
+                <button class="calc-btn" onclick="sciInsert('6')">6</button>
+                <button class="calc-btn op" onclick="sciInsert('*')">×</button>
+
+                <button class="calc-btn" onclick="sciInsert('1')">1</button>
+                <button class="calc-btn" onclick="sciInsert('2')">2</button>
+                <button class="calc-btn" onclick="sciInsert('3')">3</button>
+                <button class="calc-btn op" onclick="sciInsert('-')">−</button>
+
+                <button class="calc-btn" onclick="sciInsert('0')">0</button>
+                <button class="calc-btn" onclick="sciInsert('.')">.</button>
+                <button class="calc-btn" onclick="sciInsert(')')">)</button>
+                <button class="calc-btn op" onclick="sciInsert('+')">+</button>
+              </div>
+              <button class="btn-sch btn-sch-primary" style="width: 100%; margin-top: 8px;" onclick="sciEvaluate()">= محاسبه نتیجه</button>
+            </div>
+
+            <!-- تبدیل واحد مهندسی و آزمایشگاهی -->
+            <div class="card" style="display: flex; flex-direction: column; gap: 12px;">
+              <h3 class="card-title">⚖️ تبدیل واحد سریع مهندسی و آزمایشگاهی</h3>
+              <div class="input-field">
+                <label>کمیت مورد نظر</label>
+                <select id="convCategory" class="std-input" onchange="populateConverterUnits()">
+                  <option value="length">طول و مقیاس اتمی (متر، میلی‌متر، میکرومتر، نانومتر، آنگستروم Å)</option>
+                  <option value="pressure">فشار (پاسکال، بار، اتمسفر، میلی‌متر جیوه، PSI)</option>
+                  <option value="energy">انرژی (ژول، کیلوژول، الکترون‌ولت eV، کالری)</option>
+                  <option value="temp">دما (سلسیوس °C، کلوین K، فارنهایت °F)</option>
+                  <option value="angle">زاویه (درجه °، رادیان rad)</option>
+                </select>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div class="input-field">
+                  <label>از واحد</label>
+                  <select id="convFromUnit" class="std-input" onchange="runUnitConversion()"></select>
+                </div>
+                <div class="input-field">
+                  <label>به واحد</label>
+                  <select id="convToUnit" class="std-input" onchange="runUnitConversion()"></select>
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end;">
+                <div class="input-field">
+                  <label>مقدار ورودی</label>
+                  <input type="number" id="convInputVal" value="1" step="any" class="std-input" dir="ltr" oninput="runUnitConversion()">
+                </div>
+                <div class="input-field">
+                  <label>نتیجه تبدیل</label>
+                  <input type="text" id="convOutputVal" readonly class="std-input" dir="ltr" style="color: var(--accent); font-weight: 800; font-family: monospace;">
+                </div>
+              </div>
+              <div style="background: #080c14; border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; font-size: 0.74rem; color: var(--text-muted); line-height: 1.6;" dir="ltr">
+                <strong style="color: var(--accent);">Physical Constants:</strong><br>
+                h = 6.626×10⁻³⁴ J·s &nbsp;|&nbsp; k_B = 1.38×10⁻²³ J/K &nbsp;|&nbsp; N_A = 6.022×10²³ mol⁻¹ &nbsp;|&nbsp; R = 8.314 J/(mol·K)
+              </div>
+            </div>
+          </div>
+
+          <!-- فرمول‌نامه (Cheat Sheet) -->
+          <div class="form-panel">
+            <div style="font-size: 0.88rem; font-weight: 700; color: #fff;">📌 تخته سنجاق فرمول‌ها و نکات کلیدی ترم (Cheat Sheet)</div>
+            <div class="form-main-row">
+              <div class="input-field" style="flex: 1.2; min-width: 150px;">
+                <label>عنوان / نام درس</label>
+                <input type="text" id="csTitle" placeholder="مثال: قانون براگ (بلورشناسی)">
+              </div>
+              <div class="input-field" style="flex: 3; min-width: 240px;">
+                <label>فرمول یا نکته کلیدی</label>
+                <input type="text" id="csFormula" placeholder="مثال: nλ = 2d·sin(θ)  |  فاصله صفحات شبکه مکعبی: d = a / √(h²+k²+l²)">
+              </div>
+              <button class="btn-sch btn-sch-primary" onclick="addCheatSheetItem()">+ سنجاق کردن فرمول</button>
+            </div>
+            <div class="grid-layout" id="cheatSheetGrid" style="margin-top: 8px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- تب ۸: اتاق تمرکز و آرامش ذهن -->
+      <section id="quick-notes" class="tool-section">
+        <div class="lounge-hero">
+          <div class="peace-title-box">
+            <h3>اینجا در آرامشی...</h3>
+            <div class="peace-subtitle">اتاق تمرکز و آرامش ذهن | دانشگاه صنعتی اصفهان</div>
+          </div>
+          <div class="quote-box">
+            <div class="quote-text" id="zenQuoteText">«دریغ است ایران که ویران شود / کنام پلنگان و شیران شود»</div>
+            <div class="quote-footer">
+              <div class="quote-author" id="zenQuoteAuthor">فردوسی (شاهنامه)</div>
+              <div style="display: flex; gap: 6px;">
+                <button class="btn-quote-refresh" onclick="copyCurrentQuote()">کپی</button>
+                <button class="btn-quote-refresh" onclick="rotateQuote()">نقل‌قول بعدی ↻</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lounge-grid">
+          <div class="breathe-card">
+            <div style="font-size: 0.92rem; font-weight: 700; color: #cbd5e1;">🧘‍♂️ تمرین تنفس عمیق (ضد استرس و افزایش تمرکز)</div>
+            <div class="breathe-circle-container">
+              <div class="breathe-outer-glow" id="breatheGlow"></div>
+              <div class="breathe-circle" id="breatheCircle">
+                <span class="breathe-status-text" id="breatheText">شروع</span>
+                <span class="breathe-timer-sub" id="breatheSubTimer"></span>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%;">
+              <button class="btn-sch btn-sch-primary" id="btnBreatheToggle" onclick="toggleBreathing()">شروع چرخه تنفس ۴ ثانیه‌ای</button>
+              <div class="ambient-bar">
+                <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 600;">🎧 صدای محیطی مطالعه:</span>
+                <button class="card-btn" id="btnAmbientNoise" style="padding: 4px 10px; font-size: 0.72rem;" onclick="toggleAmbientSound()">پخش صدای باران / نویز آرام</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pomodoro-card">
+            <div class="pomo-modes">
+              <button class="pomo-mode-btn active" onclick="setPomoMode(25, this)">تمرکز (۲۵ د)</button>
+              <button class="pomo-mode-btn" onclick="setPomoMode(5, this)">استراحت کوتاه (۵ د)</button>
+              <button class="pomo-mode-btn" onclick="setPomoMode(15, this)">استراحت طولانی (۱۵ د)</button>
+            </div>
+            <div class="pomo-custom-input-box">
+              <span style="font-size: 0.76rem; color: var(--text-muted);">زمان دلخواه (دقیقه):</span>
+              <input type="number" id="customPomoMinutes" min="1" max="180" value="25" onchange="setCustomPomoTime(this.value)">
+            </div>
+            <div class="pomodoro-timer-digits" id="pomoTimerDisplay">25:00</div>
+            <div style="width: 85%; max-width: 260px;">
+              <div class="gpa-progress-track" style="height: 6px;">
+                <div class="gpa-progress-bar" id="pomoProgressBar" style="width: 100%; background: var(--accent);"></div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 10px;">
+              <button class="btn-sch btn-sch-primary" id="btnPomoStart" onclick="togglePomodoro()">شروع تمرکز</button>
+              <button class="btn-sch btn-sch-secondary" onclick="resetPomodoro()">بازنشانی</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lounge-grid">
+          <div class="card" style="display: flex; flex-direction: column; gap: 12px;">
+            <h3 class="card-title" style="display: flex; justify-content: space-between; align-items: center;">
+              <span>📝 تسک‌ها و برنامه‌های درسی امروز</span>
+              <span id="todoCount" style="font-size: 0.75rem; color: var(--accent);">0 مورد</span>
+            </h3>
+            <div style="display: flex; gap: 8px;">
+              <input type="text" id="todoInput" placeholder="تکلیف یا برنامه جدید را بنویسید (Enter)..." class="gpa-input" style="flex: 1; height: 38px; font-weight: 500;">
+              <button class="btn-sch btn-sch-primary" style="height: 38px;" onclick="addTodo()">افزودن</button>
+            </div>
+            <div id="todoList" style="display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow-y: auto;"></div>
+          </div>
+
+          <div class="card" style="display: flex; flex-direction: column; gap: 12px;">
+            <h3 class="card-title" style="display: flex; justify-content: space-between; align-items: center;">
+              <span>💡 چک‌نویس سریع و تخلیه ذهن (Brain Dump)</span>
+              <span id="scratchpadCounter" style="font-size: 0.72rem; color: var(--text-muted);">ذخیره خودکار</span>
+            </h3>
+            <textarea id="scratchpadArea" placeholder="افکار، نکات مهم کلاسی، ایده‌ها یا تکالیف پراکنده را اینجا بنویسید..." style="width: 100%; height: 185px; background: #080c14; border: 1px solid var(--border-color); color: var(--text-main); border-radius: 8px; padding: 12px; font-size: 0.84rem; line-height: 1.6; resize: none; outline: none;" oninput="saveScratchpad()"></textarea>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/core.js"></script>
+  <script src="js/gpa.js"></script>
+  <script src="js/schedule.js"></script>
+  <script src="js/degree-chart.js"></script>
+  <script src="js/deadlines.js"></script>
+  <script src="js/professors.js"></script>
+  <script src="js/engineering.js"></script>
+  <script src="js/lounge.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -30,6 +30,10 @@
       <li class="nav-item active" onclick="switchTool('home', this)">
         <span>🏠 میز کار دانشجو</span>
       </li>
+      <li class="nav-item" onclick="switchTool('university-updates', this)">
+        <span>🔔 آخرین تغییرات دانشگاه</span>
+        <span class="nav-badge" id="navUpdatesBadge" style="display:none">0</span>
+      </li>
       <li class="nav-item" onclick="switchTool('gpa-calc', this)">
         <span>📊 محاسبه معدل و شبیه‌ساز W</span>
       </li>
@@ -109,29 +113,37 @@
           </p>
         </div>
 
+        <div class="updates-home-card">
+          <div>
+            <div class="updates-home-title">🔔 آخرین تغییرات دانشگاه</div>
+            <p id="homeUpdatesSummary">در حال بررسی وضعیت اتصال خصوصی...</p>
+          </div>
+          <button class="card-btn" onclick="document.querySelectorAll('.nav-item')[1].click()">مشاهده تغییرات ←</button>
+        </div>
+
         <div class="home-stats-strip">
-          <div class="home-stat-pill" onclick="document.querySelectorAll('.nav-item')[1].click()">
+          <div class="home-stat-pill" onclick="document.querySelectorAll('.nav-item')[2].click()">
             <div>
               <div class="home-stat-label">معدل کل / ترم فعلی</div>
               <div class="home-stat-val" id="homeStatGpa" dir="ltr">-- / 20</div>
             </div>
             <span style="font-size: 1.35rem;">📊</span>
           </div>
-          <div class="home-stat-pill" onclick="document.querySelectorAll('.nav-item')[2].click()">
+          <div class="home-stat-pill" onclick="document.querySelectorAll('.nav-item')[3].click()">
             <div>
               <div class="home-stat-label">واحدهای پلن انتخاب واحد</div>
               <div class="home-stat-val" id="homeStatUnits">0 واحد</div>
             </div>
             <span style="font-size: 1.35rem;">📅</span>
           </div>
-          <div class="home-stat-pill" onclick="document.querySelectorAll('.nav-item')[3].click()">
+          <div class="home-stat-pill" onclick="document.querySelectorAll('.nav-item')[4].click()">
             <div>
               <div class="home-stat-label">پیشرفت چارت فارغ‌التحصیلی</div>
               <div class="home-stat-val" id="homeStatDegree">0%</div>
             </div>
             <span style="font-size: 1.35rem;">🎓</span>
           </div>
-          <div class="home-stat-pill" onclick="document.querySelectorAll('.nav-item')[4].click()">
+          <div class="home-stat-pill" onclick="document.querySelectorAll('.nav-item')[5].click()">
             <div>
               <div class="home-stat-label">ددلاین‌ها و تحویل‌های پیش‌رو</div>
               <div class="home-stat-val" id="homeStatDeadlines">0 مورد</div>
@@ -145,32 +157,32 @@
           <div class="card">
             <h3 class="card-title">📊 محاسبه‌گر معدل + شبیه‌ساز W</h3>
             <p class="card-desc">محاسبه معدل ترم و کل، شبیه‌سازی حذف اضطراری (W) و جبران نمره، نمودار روند معدل و خروجی PDF.</p>
-            <button class="card-btn" onclick="document.querySelectorAll('.nav-item')[1].click()">ورود به ماژول ←</button>
+            <button class="card-btn" onclick="document.querySelectorAll('.nav-item')[2].click()">ورود به ماژول ←</button>
           </div>
           <div class="card">
             <h3 class="card-title">📅 انتخاب واحد + تقلب‌نامه بهستان</h3>
             <p class="card-desc">شبیه‌ساز برنامه هفتگی، کپی تک‌کلیکی کد درس برای روز انتخاب واحد، خروجی عکس و فایل تقویم گوشی (.ics).</p>
-            <button class="card-btn" onclick="document.querySelectorAll('.nav-item')[2].click()">ورود به ماژول ←</button>
+            <button class="card-btn" onclick="document.querySelectorAll('.nav-item')[3].click()">ورود به ماژول ←</button>
           </div>
           <div class="card">
             <h3 class="card-title">🎓 چارت درسی و پیشرفت مدرک</h3>
             <p class="card-desc">رصد درصد پیشرفت فارغ‌التحصیلی به تفکیک دروس عمومی، پایه، اصلی، تخصصی و آزمایشگاه.</p>
-            <button class="card-btn" onclick="document.querySelectorAll('.nav-item')[3].click()">ورود به ماژول ←</button>
+            <button class="card-btn" onclick="document.querySelectorAll('.nav-item')[4].click()">ورود به ماژول ←</button>
           </div>
           <div class="card">
             <h3 class="card-title">⏳ ردیاب تمرین، کوئیز و گزارش‌کار</h3>
             <p class="card-desc">ثبت تاریخ تحویل پروژه‌ها، گزارش‌کارها و امتحانات با شمارشگر معکوس روزهای باقی‌مانده.</p>
-            <button class="card-btn" onclick="document.querySelectorAll('.nav-item')[4].click()">ورود به ماژول ←</button>
+            <button class="card-btn" onclick="document.querySelectorAll('.nav-item')[5].click()">ورود به ماژول ←</button>
           </div>
           <div class="card">
             <h3 class="card-title">👨‍🏫 اساتید و ایمیل‌ساز رسمی</h3>
             <p class="card-desc">ذخیره ساعت حضور و ایمیل اساتید + تولید خودکار متن ایمیل رسمی (بازبینی نمره، توصیه‌نامه، تمدید ددلاین).</p>
-            <button class="card-btn" onclick="document.querySelectorAll('.nav-item')[5].click()">ورود به ماژول ←</button>
+            <button class="card-btn" onclick="document.querySelectorAll('.nav-item')[6].click()">ورود به ماژول ←</button>
           </div>
           <div class="card">
             <h3 class="card-title">🧮 مهندسی، تبدیل واحد و فرمول‌نامه</h3>
             <p class="card-desc">ماشین‌حساب علمی، تبدیل واحدهای آزمایشگاهی/بلورشناسی و تخته سنجاق فرمول‌های مهم ترم.</p>
-            <button class="card-btn" onclick="document.querySelectorAll('.nav-item')[6].click()">ورود به ماژول ←</button>
+            <button class="card-btn" onclick="document.querySelectorAll('.nav-item')[7].click()">ورود به ماژول ←</button>
           </div>
         </div>
 
@@ -195,6 +207,64 @@
             <span class="sso-btn-divider"></span>
             <span class="sso-btn-url">login.iut.ac.ir</span>
           </a>
+        </div>
+      </section>
+
+
+      <!-- تب: آخرین تغییرات دانشگاه -->
+      <section id="university-updates" class="tool-section">
+        <div class="schedule-app-container">
+          <div class="schedule-header-bar">
+            <div class="schedule-header-title">
+              <h2>آخرین تغییرات دانشگاه</h2>
+              <span>نتیجه چک‌های فقط‌خواندنی ایمیل، یکتا، هما و بهستان؛ بدون گزارش‌های طولانی تلگرام</span>
+            </div>
+            <div class="updates-header-actions">
+              <button class="btn-sch btn-sch-secondary" onclick="refreshUniversityUpdates(true)">↻ تازه‌سازی</button>
+              <button class="btn-sch btn-sch-secondary" onclick="markAllUniversityUpdatesRead()">همه را خواندم</button>
+            </div>
+          </div>
+
+          <div class="form-panel" id="universityUpdatesConnectPanel">
+            <div>
+              <h3 class="updates-panel-title">فعال‌سازی اتصال خصوصی</h3>
+              <p class="updates-panel-desc">
+                کلید Fine-grained گیت‌هاب را فقط با دسترسی <strong>Contents: Read-only</strong> و فقط برای ریپوی
+                <strong dir="ltr">IUT-Tool2-Data</strong> وارد کن. کلید فقط در همین مرورگر ذخیره می‌شود و داخل بکاپ سایت قرار نمی‌گیرد.
+              </p>
+            </div>
+            <div class="form-main-row">
+              <div class="input-field" style="flex: 1; min-width: 240px;">
+                <label>کلید فقط‌خواندنی GitHub</label>
+                <input type="password" id="universityUpdatesTokenInput" dir="ltr" autocomplete="off" placeholder="github_pat_...">
+              </div>
+              <button class="btn-sch btn-sch-primary" onclick="saveUniversityUpdatesToken()">اتصال و دریافت تغییرات</button>
+            </div>
+          </div>
+
+          <div class="form-panel updates-connected-panel" id="universityUpdatesConnectedPanel" style="display:none">
+            <div>
+              <h3 class="updates-panel-title">اتصال خصوصی فعال است</h3>
+              <p class="updates-panel-desc" id="universityUpdatesStatus">در حال بررسی...</p>
+              <p class="updates-panel-desc" id="universityUpdatesLastCheck">آخرین چک دانشگاه هنوز دریافت نشده است.</p>
+            </div>
+            <button class="btn-sch btn-sch-warning" onclick="disconnectUniversityUpdates()">قطع اتصال این مرورگر</button>
+          </div>
+
+          <div>
+            <div class="section-title">وضعیت سامانه‌ها در آخرین چک</div>
+            <div class="updates-systems-grid" id="universitySystemsGrid"></div>
+          </div>
+
+          <div>
+            <div class="section-title">تغییرات و خبرهای جدید</div>
+            <div class="updates-list" id="universityUpdateItems"></div>
+          </div>
+
+          <div>
+            <div class="section-title">امتحان‌ها و مهلت‌های پیش‌رو</div>
+            <div class="updates-list" id="universityUpcomingItems"></div>
+          </div>
         </div>
       </section>
 
@@ -853,6 +923,7 @@
   <script src="js/professors.js"></script>
   <script src="js/engineering.js"></script>
   <script src="js/lounge.js"></script>
+  <script src="js/university-updates.js"></script>
   <script src="js/dashboard.js"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
-  <link rel="stylesheet" href="css/style.css?v=20261230-2">
+  <link rel="stylesheet" href="css/style.css?v=20261230-3">
 </head>
 <body>
 
@@ -119,6 +119,13 @@
             <p id="homeUpdatesSummary">در حال بررسی وضعیت اتصال خصوصی...</p>
           </div>
           <button class="card-btn" onclick="document.querySelectorAll('.nav-item')[1].click()">مشاهده تغییرات ←</button>
+        </div>
+
+        <div class="card home-upcoming-card">
+          <h3 class="card-title">⏰ نزدیک‌ترین امتحان‌ها و مهلت‌ها</h3>
+          <div id="homeUpcomingList" class="home-upcoming-list">
+            <div class="updates-empty">در حال بارگذاری...</div>
+          </div>
         </div>
 
         <div class="home-stats-strip">
@@ -308,6 +315,38 @@
               <button class="btn-sch btn-sch-primary" style="width: 100%; height: 42px;" onclick="calculateGpaReport()">
                 🚀 محاسبه دقیق معدل، شبیه‌سازی W و رسم نمودار روند
               </button>
+
+              <div class="gpa-config-panel" style="margin-top:14px;">
+                <h3 class="card-title">🎯 چند بگیرم تا معدلم بشه X؟</h3>
+                <p style="font-size:0.76rem; color:var(--text-muted); line-height:1.7; margin-bottom:10px;">
+                  معدل هدف کل را بده؛ می‌گویم این ترم میانگین چند لازم داری و حداقل نمره هر درس چقدر است.
+                  درس‌های این ترم از جدول بالا خوانده می‌شوند.
+                </p>
+                <div class="gpa-config-row" style="flex-wrap:wrap;">
+                  <div class="input-field" style="flex:1; min-width:120px;">
+                    <label>معدل هدف کل (از ۲۰)</label>
+                    <input type="number" id="revTargetGpa" step="0.01" min="0" max="20" value="17" class="gpa-input" dir="ltr">
+                  </div>
+                  <div class="input-field" style="flex:1; min-width:120px;">
+                    <label>واحدهای گذرانده قبلی</label>
+                    <input type="number" id="revPrevCredits" step="1" min="0" placeholder="مثلاً ۳۳" class="gpa-input" dir="ltr">
+                  </div>
+                  <div class="input-field" style="flex:1; min-width:120px;">
+                    <label>معدل قبلی (از ۲۰)</label>
+                    <input type="number" id="revPrevGpa" step="0.01" min="0" max="20" placeholder="مثلاً ۱۸٫۳۴" class="gpa-input" dir="ltr">
+                  </div>
+                  <div class="input-field" style="flex:1; min-width:120px;">
+                    <label>نمره مورد انتظار بقیه درس‌ها</label>
+                    <input type="number" id="revExpectedGrade" step="0.5" min="0" max="20" value="15" class="gpa-input" dir="ltr">
+                  </div>
+                  <div class="input-field" style="flex:1; min-width:140px;">
+                    <label>مجموع واحد این ترم (اگر جدول خالی است)</label>
+                    <input type="number" id="revManualCredits" step="1" min="0" placeholder="دستی" class="gpa-input" dir="ltr">
+                  </div>
+                </div>
+                <button class="btn-sch btn-sch-primary" style="width:100%; height:40px; margin-top:10px;" onclick="runReverseGpa()">محاسبه حداقل نمره‌ها 🎯</button>
+                <div id="reverseGpaResult" style="margin-top:12px;"></div>
+              </div>
             </div>
 
             <div>
@@ -480,6 +519,45 @@
             </div>
           </div>
 
+          <div class="form-panel" style="margin-top:14px;">
+            <h3 class="card-title">📥 وارد کردن درس از بهستان با پیست</h3>
+            <p style="font-size:0.76rem; color:var(--text-muted); line-height:1.7; margin-bottom:10px;">
+              متن صفحه انتخاب واحد بهستان را کپی و اینجا پیست کن؛ نام درس، کد، واحد، استاد و ساعت کلاس‌ها خوانده می‌شود.
+              قبل از افزودن، پیش‌نمایش را می‌بینی و درس‌های تکراری یا دارای تداخل مشخص می‌شوند.
+            </p>
+            <textarea id="behestanPasteInput" rows="5" placeholder="مثال: استاتیک 151221103-4051 سه واحد شنبه 08:00-10:00 دوشنبه 08:00-10:00" style="width:100%; background:#080c14; border:1px solid var(--border-color); color:var(--text-main); border-radius:8px; padding:12px; font-size:0.84rem; line-height:1.7; resize:vertical; outline:none;"></textarea>
+            <button class="btn-sch btn-sch-primary" style="margin-top:10px;" onclick="previewBehestanImport()">خواندن متن و پیش‌نمایش 🔍</button>
+            <div id="behestanPreview" style="margin-top:12px; display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+
+          <div class="form-panel" style="margin-top:14px;">
+            <h3 class="card-title">🤝 پیدا کردن وقت خالی مشترک</h3>
+            <p style="font-size:0.76rem; color:var(--text-muted); line-height:1.7; margin-bottom:10px;">
+              برنامه فعالت را با یک پلن دیگر یا برنامه پیست‌شده نفر دوم مقایسه می‌کند و ساعت‌های خالی مشترک را نشان می‌دهد.
+            </p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <div class="input-field" style="flex:1; min-width:170px;">
+                <label>پلن دوم</label>
+                <select id="freeTimePlanSelect" class="std-input"></select>
+              </div>
+              <div class="input-field" style="min-width:100px;">
+                <label>از ساعت</label>
+                <input type="number" id="freeTimeWindowStart" min="0" max="23" step="0.5" value="8" dir="ltr">
+              </div>
+              <div class="input-field" style="min-width:100px;">
+                <label>تا ساعت</label>
+                <input type="number" id="freeTimeWindowEnd" min="1" max="24" step="0.5" value="18" dir="ltr">
+              </div>
+              <div class="input-field" style="min-width:120px;">
+                <label>حداقل مدت (دقیقه)</label>
+                <input type="number" id="freeTimeMinMinutes" min="15" step="15" value="60" dir="ltr">
+              </div>
+            </div>
+            <textarea id="freeTimePasteInput" rows="3" placeholder="برنامه نفر دوم را اینجا پیست کن (اختیاری؛ همان قالب بهستان)" style="width:100%; margin-top:10px; background:#080c14; border:1px solid var(--border-color); color:var(--text-main); border-radius:8px; padding:12px; font-size:0.84rem; line-height:1.7; resize:vertical; outline:none;"></textarea>
+            <button class="btn-sch btn-sch-primary" style="margin-top:10px;" onclick="runCommonFreeTime()">پیدا کردن وقت خالی مشترک 🤝</button>
+            <div id="freeTimeResult" style="margin-top:12px; display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+
           <div class="schedule-main-grid">
             <div class="calendar-wrapper" id="captureArea">
               <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 12px; padding: 0 4px;">
@@ -507,6 +585,7 @@
                 <div class="timeline-day-row"><div class="day-sidebar-label">سه‌شنبه</div><div class="day-track" id="row-3"></div></div>
                 <div class="timeline-day-row"><div class="day-sidebar-label">چهارشنبه</div><div class="day-track" id="row-4"></div></div>
                 <div class="timeline-day-row"><div class="day-sidebar-label">پنج‌شنبه</div><div class="day-track" id="row-5"></div></div>
+                <div class="timeline-day-row"><div class="day-sidebar-label">جمعه</div><div class="day-track" id="row-6"></div></div>
               </div>
             </div>
 
@@ -871,6 +950,10 @@
               <button class="pomo-mode-btn" onclick="setPomoMode(5, this)">استراحت کوتاه (۵ د)</button>
               <button class="pomo-mode-btn" onclick="setPomoMode(15, this)">استراحت طولانی (۱۵ د)</button>
             </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; width:100%;">
+              <select id="focusCourseSelect" class="std-input" style="min-width:180px;" onchange="toggleFocusCustomInput()"></select>
+              <input type="text" id="focusCourseCustom" class="std-input" placeholder="نام درس را بنویس" style="display:none; min-width:160px;">
+            </div>
             <div class="pomo-custom-input-box">
               <span style="font-size: 0.76rem; color: var(--text-muted);">زمان دلخواه (دقیقه):</span>
               <input type="number" id="customPomoMinutes" min="1" max="180" value="25" onchange="setCustomPomoTime(this.value)">
@@ -909,21 +992,31 @@
             <textarea id="scratchpadArea" placeholder="افکار، نکات مهم کلاسی، ایده‌ها یا تکالیف پراکنده را اینجا بنویسید..." style="width: 100%; height: 185px; background: #080c14; border: 1px solid var(--border-color); color: var(--text-main); border-radius: 8px; padding: 12px; font-size: 0.84rem; line-height: 1.6; resize: none; outline: none;" oninput="saveScratchpad()"></textarea>
           </div>
         </div>
+        <div class="card" style="display:flex; flex-direction:column; gap:12px; margin-top:14px;">
+          <h3 class="card-title">📚 تمرکز به تفکیک درس</h3>
+          <div id="focusStats"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input type="number" id="focusManualMinutes" min="1" max="600" placeholder="دقیقه" class="gpa-input" style="width:110px;" dir="ltr">
+            <button class="card-btn" onclick="manualLogFocusSession()">ثبت دستی جلسه تمرکز</button>
+            <button class="card-btn" onclick="clearFocusLog()">پاک کردن سابقه تمرکز</button>
+          </div>
+        </div>
       </section>
     </div>
   </main>
 
   <div id="toast" class="toast"></div>
 
-  <script src="js/core.js?v=20261230-2"></script>
-  <script src="js/gpa.js?v=20261230-2"></script>
-  <script src="js/schedule.js?v=20261230-2"></script>
-  <script src="js/degree-chart.js?v=20261230-2"></script>
-  <script src="js/deadlines.js?v=20261230-2"></script>
-  <script src="js/professors.js?v=20261230-2"></script>
-  <script src="js/engineering.js?v=20261230-2"></script>
-  <script src="js/lounge.js?v=20261230-2"></script>
-  <script src="js/university-updates.js?v=20261230-2"></script>
-  <script src="js/dashboard.js?v=20261230-2"></script>
+  <script src="js/core.js?v=20261230-3"></script>
+  <script src="js/gpa.js?v=20261230-3"></script>
+  <script src="js/schedule.js?v=20261230-3"></script>
+  <script src="js/degree-chart.js?v=20261230-3"></script>
+  <script src="js/deadlines.js?v=20261230-3"></script>
+  <script src="js/professors.js?v=20261230-3"></script>
+  <script src="js/engineering.js?v=20261230-3"></script>
+  <script src="js/lounge.js?v=20261230-3"></script>
+  <script src="js/university-updates.js?v=20261230-3"></script>
+  <script src="js/features.js?v=20261230-3"></script>
+  <script src="js/dashboard.js?v=20261230-3"></script>
 </body>
 </html>
